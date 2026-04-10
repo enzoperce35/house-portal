@@ -27,14 +27,15 @@ body {
   width: 100%;
   position: relative;
   overflow: hidden;
-  background-color: #000;
+  background-color: #1a1a1a; /* Dark background for letterboxing */
 }
 
 .slide-image {
   height: 100%;
   width: 100%;
-  background-size: cover;
+  background-size: cover; /* Keeps mobile looking full-screen */
   background-position: center;
+  background-repeat: no-repeat;
   transition: background-image 0.4s ease-in-out;
 }
 
@@ -320,9 +321,31 @@ body {
 
 /* 7. DESKTOP OPTIMIZATION */
 @media (min-width: 768px) {
-  .carousel { height: 75vh; }
-  .details-container { padding: 40px 0; }
-  .price-tag { font-size: 3rem; }
-  .main-address { font-size: 2.2rem; }
-  .stat strong { font-size: 1.4rem; }
+  .carousel { 
+    height: 85vh; /* Taller area for desktop */
+  }
+
+  .slide-image {
+    background-size: contain; /* Shows the WHOLE image without cropping */
+    background-color: #111; /* Adds black bars to sides if image is narrow */
+  }
+
+  .carousel-overlay {
+    /* Center the captions better on wide screens */
+    padding: 40px 15%; 
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.9));
+  }
+
+  .details-container { 
+    padding: 60px 0;
+    max-width: 800px; /* Slightly wider for desktop readability */
+  }
+
+  .main-address { font-size: 2.5rem; }
+  .image-description { font-size: 1.8rem; }
+  .stat strong { font-size: 1.6rem; }
+  
+  .payment-card {
+    padding: 40px;
+  }
 }
