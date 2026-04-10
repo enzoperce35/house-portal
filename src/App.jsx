@@ -4,6 +4,10 @@ import './App.css';
 
 function App() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const emailRecipient = "onyoy2011@gmail.com"; // Change this!
+  const emailSubject = encodeURIComponent(`Interested in ${HOUSE_DATA.address}`);
+  const emailBody = encodeURIComponent(`Hi, I'm interested in the property at ${HOUSE_DATA.address}. Is this still available? \n\n`);
+  const emailLink = `mailto:${emailRecipient}?subject=${emailSubject}&body=${emailBody}`;
 
   const nextSlide = () => {
     setActiveSlide((prev) => (prev === HOUSE_DATA.gallery.length - 1 ? 0 : prev + 1));
@@ -19,8 +23,8 @@ function App() {
     <div className="house-app">
       {/* GALLERY SECTION (No Price Here) */}
       <section className="carousel">
-        <div 
-          className="slide-image" 
+        <div
+          className="slide-image"
           style={{ backgroundImage: `url(${HOUSE_DATA.gallery[activeSlide].url})` }}
         >
           <div className="carousel-overlay">
@@ -28,19 +32,19 @@ function App() {
               <button onClick={prevSlide} className="nav-btn">‹</button>
               <button onClick={nextSlide} className="nav-btn">›</button>
             </div>
-            
+
             <div className="caption-box">
-  {activeSlide === 0 ? (
-    <>
-      <h1 className="main-address">{HOUSE_DATA.address}</h1>
-      {/* Price only shows on the first slide */}
-      <p className="main-price">{HOUSE_DATA.price}</p>
-    </>
-  ) : (
-    // Show description for all other slides
-    <h2 className="image-description">{HOUSE_DATA.gallery[activeSlide].description}</h2>
-  )}
-</div>
+              {activeSlide === 0 ? (
+                <>
+                  <h1 className="main-address">{HOUSE_DATA.address}</h1>
+                  {/* Price only shows on the first slide */}
+                  <p className="main-price">{HOUSE_DATA.price}</p>
+                </>
+              ) : (
+                // Show description for all other slides
+                <h2 className="image-description">{HOUSE_DATA.gallery[activeSlide].description}</h2>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -57,7 +61,7 @@ function App() {
 
         <section className="info-block">
           <p className="description">{HOUSE_DATA.description}</p>
-          
+
           <div className="checklist-poster">
             {HOUSE_DATA.checklist.filter(i => i.included).map((item, index) => (
               <div key={index} className="badge">
@@ -66,8 +70,8 @@ function App() {
             ))}
           </div>
 
-          <a href={whatsappLink} target="_blank" rel="noreferrer" className="primary-btn">
-            INQUIRE VIA WHATSAPP
+          <a href={emailLink} className="primary-btn">
+            📧 SEND EMAIL INQUIRY
           </a>
         </section>
       </main>
