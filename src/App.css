@@ -242,7 +242,81 @@ body {
   z-index: 1;
 }
 
+.payment-summary {
+  margin-bottom: 30px;
+}
 
+.payment-card {
+  background: var(--dark);
+  color: white;
+  padding: 20px 24px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.payment-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Ensures equal spacing */
+}
+
+.payment-item span {
+  font-size: 0.7rem;
+  color: #aaa;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+}
+
+.payment-item strong {
+  font-size: 1.3rem;
+  color: var(--primary-green);
+  line-height: 1.2;
+}
+
+.loan-meta {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.loan-meta small {
+  font-size: 0.65rem;
+  color: #888;
+  line-height: 1.4;
+}
+
+.payment-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 15px;
+}
+
+.payment-status {
+  text-align: center;
+  font-size: 0.8rem;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 0 0 12px 12px;
+  width: 85%;
+  margin: -5px auto 0; /* Slight overlap with the card for a connected look */
+  font-weight: 700;
+  border: 1px solid #c8e6c9;
+  border-top: none;
+}
+
+/* Mobile Tweak for very small screens */
+@media (max-width: 360px) {
+  .payment-item strong {
+    font-size: 1.1rem;
+  }
+}
 
 /* 7. DESKTOP OPTIMIZATION */
 @media (min-width: 768px) {

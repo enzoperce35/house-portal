@@ -34,5 +34,13 @@ export const HOUSE_DATA = {
     { label: "Grilled Windows (Padlock Ready)", included: true },
     { label: "Aircon Slots (2 Rooms)", included: true },
     { label: "Exit Door in Service Area", included: true },
-  ]
+  ],
+  payment: {
+    cashOut: "₱1,300,000",
+    negotiable: true,
+    monthlyAmortization: "₱15,367",
+    amortizationPaid: "25 months",
+    totalRemainingBalance: "Approx. ₱2,500,000",
+    financing: "Pag-IBIG"
+  }
 };

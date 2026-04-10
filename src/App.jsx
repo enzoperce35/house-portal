@@ -35,8 +35,6 @@ function App() {
               {activeSlide === 0 ? (
                 <>
                   <h1 className="main-address">{HOUSE_DATA.address}</h1>
-                  {/* Price only shows on the first slide */}
-                  <p className="main-price">{HOUSE_DATA.price}</p>
                 </>
               ) : (
                 // Show description for all other slides
@@ -57,10 +55,36 @@ function App() {
           <div className="stat"><strong>{HOUSE_DATA.stats.lot}</strong><span>Lot Area</span></div>
         </div>
 
+        {/* Add this inside the <main> container, before the description */}
+        <section className="payment-summary">
+          <div className="payment-card">
+            <div className="payment-item">
+              <span>Cash Out (to Owner)</span>
+              <strong>{HOUSE_DATA.payment.cashOut}</strong>
+              {HOUSE_DATA.payment.negotiable && <small>Slightly Negotiable</small>}
+            </div>
+
+            <div className="payment-divider"></div>
+
+            <div className="payment-item">
+              <span>Monthly Amortization</span>
+              <strong>{HOUSE_DATA.payment.monthlyAmortization}</strong>
+              <div className="loan-meta">
+                <small>13 Years to pay</small>
+                <small>via {HOUSE_DATA.payment.financing}</small>
+              </div>
+            </div>
+          </div>
+
+          <div className="payment-status">
+            ✅ {HOUSE_DATA.payment.amortizationPaid} already paid!
+          </div>
+        </section>
+
         <section className="info-block">
           {/* Replace the old description line with this */}
           <section className="description-section">
-           
+
             <div className="description-card">
               <p className="description-text">{HOUSE_DATA.description}</p>
             </div>
