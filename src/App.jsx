@@ -2,46 +2,62 @@ import { HOUSE_DATA } from './houseConfig';
 import './App.css';
 
 function App() {
-  // Filter the checklist to only show included items
   const posterItems = HOUSE_DATA.checklist.filter(item => item.included);
+  const whatsappLink = `https://wa.me/${HOUSE_DATA.whatsappNumber}?text=I'm interested in ${HOUSE_DATA.address}`;
 
   return (
-    <div className="container">
-      {/* 1. Header & Greeting */}
-      <header className="hero">
-        <p className="greeting-text">{HOUSE_DATA.greeting}</p>
-        <h1>{HOUSE_DATA.address}</h1>
-        <h2 className="price">{HOUSE_DATA.price}</h2>
-      </header>
-
-      {/* 2. Stats Bar */}
-      <section className="stats-bar">
-        {Object.entries(HOUSE_DATA.stats).map(([key, value]) => (
-          <div key={key} className="stat-item">
-            <span className="label">{key.toUpperCase()}</span>
-            <span className="value">{value}</span>
+    <div className="house-app">
+      {/* FULL SCREEN VISUAL HEADER */}
+      <section className="hero-section" style={{ backgroundImage: `url(${HOUSE_DATA.mainImage})` }}>
+        <div className="hero-gradient">
+          <div className="hero-content">
+            <h1 className="main-address">{HOUSE_DATA.address}</h1>
+            <p className="main-price">{HOUSE_DATA.price}</p>
           </div>
-        ))}
-      </section>
-
-      {/* 3. The Poster Checklist */}
-      <section className="poster-section">
-        <h3>Available Details</h3>
-        <ul className="checklist">
-          {posterItems.map((item, index) => (
-            <li key={index}>✅ {item.label}</li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 4. Description & CTA */}
-      <section className="info">
-        <p>{HOUSE_DATA.description}</p>
-        <div className="contact-box">
-          <p>Interested? Reach out directly:</p>
-          <strong>{HOUSE_DATA.contact}</strong>
         </div>
       </section>
+
+      <main className="details-container">
+        {/* QUICK STATS ROW */}
+        <div className="stats-row">
+          <div className="stat">
+            <strong>{HOUSE_DATA.stats.beds}</strong>
+            <span>Beds</span>
+          </div>
+          <div className="stat">
+            <strong>{HOUSE_DATA.stats.baths}</strong>
+            <span>Bath</span>
+          </div>
+          <div className="stat">
+            <strong>{HOUSE_DATA.stats.floor}</strong>
+            <span>Floor</span>
+          </div>
+          <div className="stat">
+            <strong>{HOUSE_DATA.stats.lot}</strong>
+            <span>Lot</span>
+          </div>
+        </div>
+
+        <section className="info-block">
+          <p className="description">{HOUSE_DATA.description}</p>
+
+          {/* THE CHECKLIST POSTER */}
+          <div className="checklist-poster">
+            {posterItems.map((item, index) => (
+              <div key={index} className="badge">
+                <span className="dot"></span> {item.label}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FLOATING CONTACT BUTTON */}
+        <div className="action-area">
+          <a href={whatsappLink} target="_blank" rel="noreferrer" className="primary-btn">
+            INQUIRE VIA WHATSAPP
+          </a>
+        </div>
+      </main>
     </div>
   );
 }
