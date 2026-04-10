@@ -1,62 +1,75 @@
+import { useState } from 'react';
 import { HOUSE_DATA } from './houseConfig';
 import './App.css';
 
 function App() {
-  const posterItems = HOUSE_DATA.checklist.filter(item => item.included);
-  const whatsappLink = `https://wa.me/${HOUSE_DATA.whatsappNumber}?text=I'm interested in ${HOUSE_DATA.address}`;
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const nextSlide = () => {
+    setActiveSlide((prev) => (prev === HOUSE_DATA.gallery.length - 1 ? 0 : prev + 1));
+  };
+
+  const prevSlide = () => {
+    setActiveSlide((prev) => (prev === 0 ? HOUSE_DATA.gallery.length - 1 : prev - 1));
+  };
+
+  const whatsappLink = `https://wa.me/${HOUSE_DATA.whatsappNumber}?text=I'm interested in the house at ${HOUSE_DATA.address}`;
 
   return (
     <div className="house-app">
-      {/* FULL SCREEN VISUAL HEADER */}
-      <section className="hero-section" style={{ backgroundImage: `url(${HOUSE_DATA.mainImage})` }}>
-        <div className="hero-gradient">
-          <div className="hero-content">
-            <h1 className="main-address">{HOUSE_DATA.address}</h1>
-            <p className="main-price">{HOUSE_DATA.price}</p>
+      {/* GALLERY SECTION (No Price Here) */}
+      <section className="carousel">
+        <div 
+          className="slide-image" 
+          style={{ backgroundImage: `url(${HOUSE_DATA.gallery[activeSlide].url})` }}
+        >
+          <div className="carousel-overlay">
+            <div className="carousel-nav">
+              <button onClick={prevSlide} className="nav-btn">‹</button>
+              <button onClick={nextSlide} className="nav-btn">›</button>
+            </div>
+            
+            <div className="caption-box">
+  {activeSlide === 0 ? (
+    <>
+      <h1 className="main-address">{HOUSE_DATA.address}</h1>
+      {/* Price only shows on the first slide */}
+      <p className="main-price">{HOUSE_DATA.price}</p>
+    </>
+  ) : (
+    // Show description for all other slides
+    <h2 className="image-description">{HOUSE_DATA.gallery[activeSlide].description}</h2>
+  )}
+</div>
           </div>
         </div>
       </section>
 
       <main className="details-container">
-        {/* QUICK STATS ROW */}
+
+        {/* STATS ROW */}
         <div className="stats-row">
-          <div className="stat">
-            <strong>{HOUSE_DATA.stats.beds}</strong>
-            <span>Beds</span>
-          </div>
-          <div className="stat">
-            <strong>{HOUSE_DATA.stats.baths}</strong>
-            <span>Bath</span>
-          </div>
-          <div className="stat">
-            <strong>{HOUSE_DATA.stats.floor}</strong>
-            <span>Floor</span>
-          </div>
-          <div className="stat">
-            <strong>{HOUSE_DATA.stats.lot}</strong>
-            <span>Lot</span>
-          </div>
+          <div className="stat"><strong>{HOUSE_DATA.stats.beds}</strong><span>Beds</span></div>
+          <div className="stat"><strong>{HOUSE_DATA.stats.baths}</strong><span>Bath</span></div>
+          <div className="stat"><strong>{HOUSE_DATA.stats.floor}</strong><span>Floor</span></div>
+          <div className="stat"><strong>{HOUSE_DATA.stats.lot}</strong><span>Lot Area</span></div>
         </div>
 
         <section className="info-block">
           <p className="description">{HOUSE_DATA.description}</p>
-
-          {/* THE CHECKLIST POSTER */}
+          
           <div className="checklist-poster">
-            {posterItems.map((item, index) => (
+            {HOUSE_DATA.checklist.filter(i => i.included).map((item, index) => (
               <div key={index} className="badge">
                 <span className="dot"></span> {item.label}
               </div>
             ))}
           </div>
-        </section>
 
-        {/* FLOATING CONTACT BUTTON */}
-        <div className="action-area">
           <a href={whatsappLink} target="_blank" rel="noreferrer" className="primary-btn">
             INQUIRE VIA WHATSAPP
           </a>
-        </div>
+        </section>
       </main>
     </div>
   );
