@@ -58,7 +58,13 @@ function App() {
         </div>
 
         <section className="info-block">
-          <p className="description">{HOUSE_DATA.description}</p>
+          {/* Replace the old description line with this */}
+          <section className="description-section">
+           
+            <div className="description-card">
+              <p className="description-text">{HOUSE_DATA.description}</p>
+            </div>
+          </section>
 
           <div className="checklist-poster">
             {HOUSE_DATA.checklist.filter(i => i.included).map((item, index) => (

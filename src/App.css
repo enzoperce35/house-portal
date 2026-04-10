@@ -199,6 +199,51 @@ body {
   background: #000;
 }
 
+/* 5. ENHANCED DESCRIPTION SECTION */
+.description-section {
+  margin-bottom: 35px;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #888;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.description-card {
+  background: linear-gradient(135deg, #fdfdfd 0%, #f7f9f8 100%);
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid #f0f0f0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle decorative element */
+.description-card::before {
+  content: "“";
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  font-size: 5rem;
+  color: rgba(39, 174, 96, 0.05); /* Very faint green quote */
+  font-family: serif;
+}
+
+.description-text {
+  line-height: 1.8;
+  color: #34495e; /* Softer dark blue-gray for readability */
+  font-size: 1.05rem;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+
+
 /* 7. DESKTOP OPTIMIZATION */
 @media (min-width: 768px) {
   .carousel { height: 75vh; }
