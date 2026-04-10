@@ -17,8 +17,6 @@ function App() {
     setActiveSlide((prev) => (prev === 0 ? HOUSE_DATA.gallery.length - 1 : prev - 1));
   };
 
-  const whatsappLink = `https://wa.me/${HOUSE_DATA.whatsappNumber}?text=I'm interested in the house at ${HOUSE_DATA.address}`;
-
   return (
     <div className="house-app">
       {/* GALLERY SECTION (No Price Here) */}
