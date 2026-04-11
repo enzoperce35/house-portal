@@ -70,14 +70,14 @@ function App() {
         {/* Add this inside the <main> container, before the description */}
         <section className="payment-summary">
           <div className="payment-card">
-          <div className="payment-item">
-  <span>Cash Out (to Owner)</span>
-  <strong>{HOUSE_DATA.payment.cashOut}</strong>
-  <div className="status-tags">
-    {HOUSE_DATA.payment.negotiable && <small className="tag-green">Slightly Negotiable</small>}
-    <small className="tag-blue">Terms Available</small>
-  </div>
-</div>
+            <div className="payment-item">
+              <span>Cash Out (to Owner)</span>
+              <strong>{HOUSE_DATA.payment.cashOut}</strong>
+              <div className="status-tags">
+                {HOUSE_DATA.payment.negotiable && <small className="tag-green">Slightly Negotiable</small>}
+                <small className="tag-blue">Terms Available</small>
+              </div>
+            </div>
 
             <div className="payment-divider"></div>
 
@@ -113,9 +113,14 @@ function App() {
             ))}
           </div>
 
-          <a href={emailLink} className="primary-btn">
-            📧 Inquire Via Email
-          </a>
+          <div className="action-group">
+            <a href={emailLink} className="primary-btn">
+              📧 EMAIL INQUIRY
+            </a>
+            <a href="tel:+639209422332" className="secondary-btn">
+              📞 CALL OWNER
+            </a>
+          </div>
         </section>
       </main>
     </div>
