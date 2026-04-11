@@ -12,6 +12,7 @@ export const HOUSE_DATA = {
   },
   // THE GALLERY: First item shows address, others show description
   gallery: [
+    { url: "/images/20250410_183450.jpeg", description: "" },
     { url: "/images/20250410_183451.jpg", description: "" },
     { url: "/images/20250410_183537.jpg", description: "" },
     { url: "/images/20250410_183735.jpg", description: "" },

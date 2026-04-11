@@ -48,7 +48,7 @@ function App() {
           </div>
 
           <div className="caption-box">
-            {activeSlide === 0 ? (
+            {activeSlide === 1 ? (
               <h1 className="main-address">{HOUSE_DATA.address}</h1>
             ) : (
               <h2 className="image-description">{HOUSE_DATA.gallery[activeSlide].description}</h2>
