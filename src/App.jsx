@@ -113,14 +113,21 @@ function App() {
             ))}
           </div>
 
-          <div className="action-group">
-            <a href={emailLink} className="primary-btn">
-              📧 EMAIL INQUIRY
-            </a>
-            <a href="tel:+639209422332" className="secondary-btn">
-              📞 CALL OWNER
-            </a>
-          </div>
+          <section className="contact-section">
+            <div className="contact-header">
+              <h3>Get in touch</h3>
+              <p>For viewing or more details</p>
+            </div>
+
+            <div className="action-group">
+              <a href={emailLink} className="primary-btn">
+                📧 Email
+              </a>
+              <a href="tel:+639209422332" className="secondary-btn">
+                📞 Call
+              </a>
+            </div>
+          </section>
         </section>
       </main>
     </div>

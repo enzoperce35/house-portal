@@ -310,45 +310,71 @@ body {
   flex-shrink: 0;
 }
 
-/* 7. CALL TO ACTION GROUP */
+/* 7. CONTACT SECTION & ACTION BUTTONS */
+.contact-section {
+  margin-top: 40px;
+  text-align: center;
+  padding: 30px 20px;
+  background: var(--light-gray);
+  border-radius: 24px;
+}
+
+.contact-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.contact-header p {
+  margin: 8px 0 24px;
+  font-size: 0.95rem;
+  color: #666;
+}
+
 .action-group {
   display: flex;
-  flex-direction: column;
   gap: 12px;
+  justify-content: center;
 }
 
 .primary-btn, .secondary-btn {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  border-radius: 16px;
+  padding: 16px 10px;
+  border-radius: 50px; /* Pill Shape */
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.95rem;
   text-decoration: none;
   transition: all 0.2s ease;
+  max-width: 180px;
 }
 
 .primary-btn {
   background: var(--dark);
   color: #fff;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
 .secondary-btn {
   background: #fff;
   color: var(--dark);
-  border: 2px solid #eee;
+  border: 1.5px solid #ddd;
 }
 
 .primary-btn:active, .secondary-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.95);
+  opacity: 0.9;
 }
 
 /* 8. RESPONSIVE OPTIMIZATIONS */
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .payment-item strong { font-size: 1.1rem; }
   .main-address { font-size: 1.2rem; }
+  .action-group { flex-direction: column; align-items: center; }
+  .primary-btn, .secondary-btn { width: 100%; max-width: none; }
 }
 
 @media (min-width: 768px) {
@@ -369,7 +395,7 @@ body {
     max-width: 800px; 
   }
 
-  .main-address { font-size: 2.2rem; }
+  .main-address { font-size: 2.5rem; }
   .image-description { font-size: 1.8rem; }
   
   .stats-row { gap: 20px; padding: 25px 0; }
