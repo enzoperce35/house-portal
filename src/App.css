@@ -346,6 +346,40 @@ body {
   }
 }
 
+.status-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tag-green {
+  font-size: 0.65rem;
+  background: rgba(39, 174, 96, 0.1);
+  color: #27ae60;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tag-blue {
+  font-size: 0.65rem;
+  background: rgba(41, 128, 185, 0.1); /* Subtle Blue */
+  color: #2980b9;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Ensure the payment-item doesn't squash these tags */
+.payment-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1.2; /* Give slightly more room to the left side */
+}
+
 /* 7. DESKTOP OPTIMIZATION */
 @media (min-width: 768px) {
   .carousel { 
