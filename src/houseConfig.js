@@ -2,6 +2,7 @@
 export const HOUSE_DATA = {
   address: "Blk 5 Lot 20, Hudson Street, Broadway Homes, Muntingpulo, Lipa City",
   price: "₱1,300,000",
+  cashOut: "As low as 1.1M",
   whatsappNumber: "639123456789", 
   description: "Experience the best of Lipa in this premium corner lot home. Nestled in a quiet and blooming community, this property offers a stunning view of Mt. Malarayat and the naturally cool Lipa climate. Strategically located for convenience, offering quick access to Lipa City Proper via the Lipa-Alaminos Road and the STAR Tollway. You're minutes away from top-tier private and public schools, major shopping malls, and high-level hospitals.",
   stats: {

@@ -72,7 +72,7 @@ function App() {
           <div className="payment-card">
             <div className="payment-item">
               <span>Cash Out (to Owner)</span>
-              <strong>{HOUSE_DATA.payment.cashOut}</strong>
+              <strong className="price-highlight">As low as 1.1M!</strong>
               <div className="status-tags">
                 {HOUSE_DATA.payment.negotiable && <small className="tag-green">Slightly Negotiable</small>}
                 <small className="tag-blue">Terms Available</small>

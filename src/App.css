@@ -197,6 +197,16 @@ body {
   line-height: 1.2;
 }
 
+.price-highlight {
+  font-size: 1.5rem !important; /* Larger than standard */
+  color: #ffde59 !important;    /* Bright yellow/gold for contrast against the dark card */
+  letter-spacing: -0.5px;
+  display: inline-block;
+  margin: 4px 0;
+  text-shadow: 0 0 15px rgba(39, 174, 96, 0.4); /* Subtle glow using your primary green */
+  animation: pulse-soft 2s infinite;
+}
+
 .status-tags {
   display: flex;
   flex-wrap: wrap;
@@ -375,6 +385,9 @@ body {
   .main-address { font-size: 1.2rem; }
   .action-group { flex-direction: column; align-items: center; }
   .primary-btn, .secondary-btn { width: 100%; max-width: none; }
+  .price-highlight {
+    font-size: 1.4rem !important; /* Larger than standard */
+  }
 }
 
 @media (min-width: 768px) {
