@@ -4,10 +4,6 @@ import './App.css';
 
 function App() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const emailRecipient = "onyoy2011@gmail.com"; // Change this!
-  const emailSubject = encodeURIComponent(`Interested in Muntingpulo Property`);
-  const emailBody = encodeURIComponent(`Hi, I'm interested in the property at ${HOUSE_DATA.address}. Is this still available? \n\n`);
-  const emailLink = `mailto:${emailRecipient}?subject=${emailSubject}&body=${emailBody}`;
 
   useEffect(() => {
     HOUSE_DATA.gallery.forEach((item) => {
@@ -26,9 +22,8 @@ function App() {
 
   return (
     <div className="house-app">
-      {/* GALLERY SECTION (No Price Here) */}
+      {/* GALLERY SECTION */}
       <section className="carousel">
-        {/* We map through images so they all exist in the DOM, but only active is visible */}
         {HOUSE_DATA.gallery.map((item, index) => (
           <div
             key={index}
@@ -48,8 +43,11 @@ function App() {
           </div>
 
           <div className="caption-box">
-            {activeSlide === 1 ? (
-              <h1 className="main-address">{HOUSE_DATA.address}</h1>
+            {activeSlide === 0 ? (
+              <div>
+                <span className="rental-badge">FOR RENT / COMMERCIAL</span>
+                <h1 className="main-address">{HOUSE_DATA.address}</h1>
+              </div>
             ) : (
               <h2 className="image-description">{HOUSE_DATA.gallery[activeSlide].description}</h2>
             )}
@@ -60,48 +58,53 @@ function App() {
       <main className="details-container">
 
         {/* STATS ROW */}
-        <div className="stats-row">
+        <div className="stats-row centered">
           <div className="stat"><strong>{HOUSE_DATA.stats.beds}</strong><span>Beds</span></div>
           <div className="stat"><strong>{HOUSE_DATA.stats.baths}</strong><span>Bath</span></div>
-          <div className="stat"><strong>{HOUSE_DATA.stats.floor}</strong><span>Floor</span></div>
-          <div className="stat"><strong>{HOUSE_DATA.stats.lot}</strong><span>Lot Area</span></div>
+          <div className="stat"><strong>{HOUSE_DATA.stats.servicearea}</strong><span>Service Area</span></div>
         </div>
 
-        {/* Add this inside the <main> container, before the description */}
+        {/* RENTAL SUMMARY CARD */}
         <section className="payment-summary">
           <div className="payment-card">
             <div className="payment-item">
-              <span>Cash Out (to Owner)</span>
-              <strong className="price-highlight">As low as 1.1M!</strong>
+              <span>Monthly Rent</span>
+              <strong className="price-highlight">{HOUSE_DATA.monthlyRent} / mo</strong>
               <div className="status-tags">
-                {HOUSE_DATA.payment.negotiable && <small className="tag-green">Slightly Negotiable</small>}
-                <small className="tag-blue">Terms Available</small>
+                <small className="tag-green">Ready for Occupancy</small>
+                <small className="tag-blue">Commercial Potential</small>
               </div>
             </div>
 
             <div className="payment-divider"></div>
 
             <div className="payment-item">
-              <span>Monthly Amortization</span>
-              <strong>{HOUSE_DATA.payment.monthlyAmortization}</strong>
-              <div className="loan-meta">
-                <small>13 Years to pay</small>
-                <small>via {HOUSE_DATA.payment.financing}</small>
-              </div>
+              <span>Terms</span>
+              <strong style={{ fontSize: '1rem', color: '#fff' }}>{HOUSE_DATA.terms}</strong>
             </div>
           </div>
 
           <div className="payment-status">
-            ✅ {HOUSE_DATA.payment.amortizationPaid} already paid!
+            📍 Ideal for Commercial Use or Residential (Beside the Main Road)
           </div>
         </section>
 
         <section className="info-block">
-          {/* Replace the old description line with this */}
-          <section className="description-section">
+          <section className="use-case-banner option-light">
+            <div className="banner-content">
+              <span className="banner-subheading">VERSATILE PROPERTY</span>
 
-            <div className="description-card">
-              <p className="description-text">{HOUSE_DATA.description}</p>
+              <div className="check-badge-group">
+                <div className="check-badge light-badge">
+                  <span className="check-icon">✓</span>
+                  <span className="badge-text">Business / Commercial Use</span>
+                </div>
+
+                <div className="check-badge light-badge">
+                  <span className="check-icon">✓</span>
+                  <span className="badge-text">Residential / Family Use</span>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -113,21 +116,19 @@ function App() {
             ))}
           </div>
 
-          <section className="contact-section">
-            <div className="contact-header">
-              <h3>Get in touch</h3>
-              <p>For viewing or more details</p>
-            </div>
+          <section className="contact-card-v2">
+  <div className="contact-badge">DIRECT INQUIRIES</div>
+  <h3 className="contact-title">Schedule a Viewing Today</h3>
+  <p className="contact-subtext">For inquiries and site visits, look for <strong>Jenny</strong></p>
 
-            <div className="action-group">
-              <a href={emailLink} className="primary-btn">
-                📧 Email
-              </a>
-              <a href="tel:+639209422332" className="secondary-btn">
-                📞 Call
-              </a>
-            </div>
-          </section>
+  <a href="tel:+639062861045" className="call-btn-v2">
+    <span className="phone-pulse">📞</span>
+    <div className="btn-text-group">
+      <span className="btn-label">CALL JENNY</span>
+      <span className="btn-number">0906 286 1045</span>
+    </div>
+  </a>
+</section>
         </section>
       </main>
     </div>

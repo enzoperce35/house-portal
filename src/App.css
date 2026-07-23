@@ -103,6 +103,18 @@ body {
 }
 
 /* 2. CAPTION AREA */
+.rental-badge {
+  display: inline-block;
+  background: var(--primary-green);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
 .main-address {
   font-size: 1.4rem;
   font-weight: 800;
@@ -129,12 +141,13 @@ body {
   margin: 0 auto;
 }
 
-/* 4. STATS GRID */
+/* 4. STATS ROW (CENTERED) */
 .stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  padding: 16px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 18px 0;
   border-top: 1px solid #eee;
   border-bottom: 1px solid #eee;
   margin-bottom: 24px;
@@ -143,20 +156,22 @@ body {
 .stat {
   display: flex;
   flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
 .stat strong { 
-  font-size: 1.05rem; 
+  font-size: 1.1rem; 
   color: var(--dark);
+  line-height: 1.2;
 }
 
 .stat span { 
-  font-size: 0.6rem; 
+  font-size: 0.65rem; 
   color: #888; 
   text-transform: uppercase; 
   letter-spacing: 0.5px;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 /* 5. PAYMENT SUMMARY CARD */
@@ -198,13 +213,12 @@ body {
 }
 
 .price-highlight {
-  font-size: 1.5rem !important; /* Larger than standard */
-  color: #ffde59 !important;    /* Bright yellow/gold for contrast against the dark card */
+  font-size: 1.5rem !important;
+  color: #ffde59 !important;
   letter-spacing: -0.5px;
   display: inline-block;
   margin: 4px 0;
-  text-shadow: 0 0 15px rgba(39, 174, 96, 0.4); /* Subtle glow using your primary green */
-  animation: pulse-soft 2s infinite;
+  text-shadow: 0 0 15px rgba(39, 174, 96, 0.4);
 }
 
 .status-tags {
@@ -260,39 +274,72 @@ body {
   z-index: 1;
 }
 
-/* 6. DESCRIPTION & CHECKLIST */
-.description-section {
+/* 6. LIGHT USE-CASE BANNER */
+.use-case-banner.option-light {
   margin-bottom: 35px;
-}
-
-.description-card {
-  background: linear-gradient(135deg, #fdfdfd 0%, #f7f9f8 100%);
-  padding: 24px;
+  padding: 28px 20px;
+  background: #ffffff;
   border-radius: 20px;
-  border: 1px solid #f0f0f0;
-  position: relative;
-  overflow: hidden;
+  text-align: center;
+  border: 1px solid #eef2f0;
+  border-top: 4px solid var(--primary-green);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
 }
 
-.description-card::before {
-  content: "“";
-  position: absolute;
-  top: -10px;
-  right: 15px;
-  font-size: 5rem;
-  color: rgba(39, 174, 96, 0.05);
-  font-family: serif;
+.banner-subheading {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--primary-green);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  background: rgba(39, 174, 96, 0.08);
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
-.description-text {
-  line-height: 1.8;
-  color: #34495e;
-  font-size: 1.05rem;
-  margin: 0;
-  position: relative;
-  z-index: 1;
+.check-badge-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
+.check-badge.light-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f8faf9;
+  border: 1px solid #e0e8e4;
+  padding: 12px 24px;
+  border-radius: 50px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--primary-green);
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: 900;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.light-badge .badge-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+/* 7. CHECKLIST SECTION */
 .checklist-poster {
   display: flex;
   flex-direction: column;
@@ -320,7 +367,7 @@ body {
   flex-shrink: 0;
 }
 
-/* 7. CONTACT SECTION & ACTION BUTTONS */
+/* 8. CONTACT SECTION & ACTION BUTTONS */
 .contact-section {
   margin-top: 40px;
   text-align: center;
@@ -354,7 +401,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 16px 10px;
-  border-radius: 50px; /* Pill Shape */
+  border-radius: 50px;
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;
@@ -379,14 +426,120 @@ body {
   opacity: 0.9;
 }
 
-/* 8. RESPONSIVE OPTIMIZATIONS */
+/* CONTACT CARD V2 */
+.contact-card-v2 {
+  margin-top: 40px;
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--dark);
+  color: white;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-badge {
+  display: inline-block;
+  background: rgba(39, 174, 96, 0.15);
+  color: var(--primary-green);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.contact-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.contact-subtext {
+  margin: 8px 0 24px;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+.contact-subtext strong {
+  color: #ffde59; /* Gold accent for Jenny's name */
+}
+
+.call-btn-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--primary-green);
+  color: white;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  margin: 0 auto;
+  max-width: 320px;
+  box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.call-btn-v2:active {
+  transform: scale(0.96);
+  background: #219150;
+}
+
+.phone-pulse {
+  font-size: 1.5rem;
+  animation: ring 1.5s infinite;
+}
+
+.btn-text-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.btn-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.btn-number {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+@keyframes ring {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(15deg); }
+  20% { transform: rotate(-10deg); }
+  30% { transform: rotate(15deg); }
+  40% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 9. RESPONSIVE OPTIMIZATIONS */
+@media (min-width: 600px) {
+  .check-badge-group {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .check-badge.light-badge {
+    width: auto;
+  }
+}
+
 @media (max-width: 380px) {
   .payment-item strong { font-size: 1.1rem; }
   .main-address { font-size: 1.2rem; }
   .action-group { flex-direction: column; align-items: center; }
   .primary-btn, .secondary-btn { width: 100%; max-width: none; }
   .price-highlight {
-    font-size: 1.4rem !important; /* Larger than standard */
+    font-size: 1.4rem !important;
   }
 }
 
@@ -411,7 +564,7 @@ body {
   .main-address { font-size: 2.5rem; }
   .image-description { font-size: 1.8rem; }
   
-  .stats-row { gap: 20px; padding: 25px 0; }
+  .stats-row { gap: 40px; padding: 25px 0; }
   .stat strong { font-size: 1.4rem; }
 
   .action-group { flex-direction: row; }
